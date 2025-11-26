@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yamaha Remote</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <svg class="logo" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <h1>Yamaha Remote</h1>
+      </div>
+      <button id="btn-settings" class="icon-btn" title="Settings">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Connection Status -->
+    <div id="connection-status" class="status-bar disconnected">
+      <span class="status-dot"></span>
+      <span class="status-text">Disconnected</span>
+    </div>
+
+    <!-- Setup Panel (shown when not connected) -->
+    <div id="setup-panel" class="panel">
+      <div class="setup-section">
+        <h2>Connect to Receiver</h2>
+        <p class="setup-hint">Enter your Yamaha receiver's IP address</p>
+
+        <div class="ip-input-group">
+          <input type="text" id="ip-input" placeholder="192.168.1.xxx" pattern="^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$">
+          <button id="btn-connect" class="btn primary">Connect</button>
+        </div>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <button id="btn-scan" class="btn secondary full-width">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          Auto-Discover Receiver
+        </button>
+
+        <div id="scan-progress" class="scan-progress hidden">
+          <div class="spinner"></div>
+          <span>Scanning network...</span>
+        </div>
+
+        <div id="scan-results" class="scan-results hidden">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div id="setup-error" class="error-message hidden"></div>
+      </div>
+    </div>
+
+    <!-- Main Control Panel (shown when connected) -->
+    <div id="control-panel" class="panel hidden">
+      <!-- Device Info -->
+      <div id="device-info" class="device-info">
+        <span class="device-name">Yamaha Receiver</span>
+        <span class="device-ip">192.168.1.xxx</span>
+      </div>
+
+      <!-- Power & Mute Row -->
+      <div class="control-row power-row">
+        <button id="btn-power" class="control-btn power-btn" title="Power Toggle">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/>
+          </svg>
+          <span class="btn-label">Power</span>
+        </button>
+
+        <button id="btn-mute" class="control-btn mute-btn" title="Mute Toggle">
+          <svg class="unmuted-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg class="muted-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+          <span class="btn-label">Mute</span>
+        </button>
+      </div>
+
+      <!-- Volume Control -->
+      <div class="control-section volume-section">
+        <div class="section-header">
+          <span class="section-label">Volume</span>
+          <span id="volume-display" class="volume-display">--</span>
+        </div>
+        <div class="volume-control">
+          <button id="btn-vol-down" class="vol-btn" title="Volume Down">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13H5v-2h14v2z"/>
+            </svg>
+          </button>
+          <input type="range" id="volume-slider" min="0" max="100" value="50" class="volume-slider">
+          <button id="btn-vol-up" class="vol-btn" title="Volume Up">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="volume-labels">
+          <span>0</span>
+          <span>50</span>
+          <span>100</span>
+        </div>
+      </div>
+
+      <!-- Input Selection -->
+      <div class="control-section">
+        <label class="section-label" for="input-select">Input Source</label>
+        <select id="input-select" class="dropdown">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+
+      <!-- Scene Selection -->
+      <div id="scene-section" class="control-section hidden">
+        <label class="section-label" for="scene-select">Scene</label>
+        <select id="scene-select" class="dropdown">
+          <option value="">Select Scene</option>
+        </select>
+      </div>
+
+      <!-- Sound Program Selection -->
+      <div id="sound-program-section" class="control-section hidden">
+        <label class="section-label" for="sound-program-select">Sound Program</label>
+        <select id="sound-program-select" class="dropdown">
+          <option value="">Select Program</option>
+        </select>
+      </div>
+
+      <!-- Playback Controls (for streaming sources) -->
+      <div id="playback-section" class="control-section hidden">
+        <div class="section-header">
+          <span class="section-label">Playback</span>
+        </div>
+        <div id="now-playing" class="now-playing">
+          <span class="track-info">--</span>
+        </div>
+        <div class="playback-controls">
+          <button id="btn-prev" class="playback-btn" title="Previous">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+            </svg>
+          </button>
+          <button id="btn-play-pause" class="playback-btn play-btn" title="Play/Pause">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+          <button id="btn-next" class="playback-btn" title="Next">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Refresh Button -->
+      <div class="control-section">
+        <button id="btn-refresh" class="btn secondary full-width">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+          </svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settings-panel" class="panel hidden">
+      <div class="settings-header">
+        <button id="btn-back" class="icon-btn" title="Back">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+
+      <div class="settings-section">
+        <h3>Connection</h3>
+        <div class="setting-item">
+          <label>Receiver IP</label>
+          <div class="setting-value">
+            <span id="settings-ip">Not configured</span>
+            <button id="btn-change-ip" class="btn small">Change</button>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label>Device Model</label>
+          <span id="settings-model">--</span>
+        </div>
+        <div class="setting-item">
+          <label>Firmware Version</label>
+          <span id="settings-firmware">--</span>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Actions</h3>
+        <button id="btn-disconnect" class="btn danger full-width">Disconnect Receiver</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>About</h3>
+        <p class="about-text">Yamaha Remote Extension v1.0.0</p>
+        <p class="about-text">Uses Yamaha Extended Control (YXC) API</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
