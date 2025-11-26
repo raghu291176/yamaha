@@ -1,0 +1,27 @@
+{
+  "name": "yamaha-remote",
+  "version": "1.0.0",
+  "description": "Chrome extension to control Yamaha receivers over LAN using the Yamaha Extended Control (YXC) API",
+  "scripts": {
+    "start": "echo '\n📦 Yamaha Remote Chrome Extension\n\nThis is a Chrome extension - there is no server to start.\n\nTo install:\n1. Open Chrome and go to: chrome://extensions/\n2. Enable \"Developer mode\" (toggle in top-right)\n3. Click \"Load unpacked\"\n4. Select the yamaha-remote-extension folder\n5. Click the extension icon in your toolbar\n\nTo build a zip for distribution:\n  npm run build\n' && open chrome://extensions/ 2>/dev/null || echo 'Open chrome://extensions/ in your browser'",
+    "build": "cd yamaha-remote-extension && zip -r ../yamaha-remote.zip manifest.json popup.html popup.css popup.js background.js yamahaAPI.js icons/ && echo '\n✅ Created yamaha-remote.zip'",
+    "clean": "rm -f yamaha-remote.zip",
+    "dev": "echo 'Opening Chrome extensions page...' && open 'chrome://extensions/' 2>/dev/null || xdg-open 'chrome://extensions/' 2>/dev/null || echo 'Please open chrome://extensions/ manually'"
+  },
+  "keywords": [
+    "yamaha",
+    "receiver",
+    "remote",
+    "chrome-extension",
+    "yxc",
+    "audio",
+    "av-receiver"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raghu291176/yamaha.git"
+  },
+  "private": true
+}
