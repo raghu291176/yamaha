@@ -1,0 +1,32 @@
+{
+  "name": "yamaha-remote-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension to control Yamaha receivers over LAN using the Yamaha Extended Control (YXC) API",
+  "main": "background.js",
+  "scripts": {
+    "lint": "eslint *.js",
+    "build": "zip -r yamaha-remote.zip manifest.json popup.html popup.css popup.js background.js yamahaAPI.js icons/",
+    "clean": "rm -f yamaha-remote.zip"
+  },
+  "keywords": [
+    "yamaha",
+    "receiver",
+    "remote",
+    "chrome-extension",
+    "yxc",
+    "audio",
+    "av-receiver",
+    "home-theater"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raghu291176/yamaha.git"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "private": true
+}
