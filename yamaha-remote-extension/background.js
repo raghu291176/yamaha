@@ -7,7 +7,11 @@
  * - Managing connection state and settings
  */
 
-import * as YamahaAPI from './yamahaAPI.js';
+// Import the Yamaha API library
+importScripts('yamahaAPI.js');
+
+// Reference to the API (set by yamahaAPI.js on self.YamahaAPI)
+const YamahaAPI = self.YamahaAPI;
 
 // ============================================
 // STATE MANAGEMENT
